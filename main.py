@@ -14,6 +14,11 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
     
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    
+    Player.containers = (updatable, drawable)
+    
     player = Player(
       SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2
     )
@@ -25,12 +30,14 @@ def main():
           return
       screen.fill("black")
       
-      player.draw(screen)
+
+      for d in drawable:
+        d.draw(screen)
       
       pygame.display.flip()
       tick = clock.tick(60)
       dt = tick/1000
-      player.update(dt)
+      updatable.update(dt)
 
 if __name__ == "__main__":
     main()
