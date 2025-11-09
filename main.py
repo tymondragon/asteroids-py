@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     print("Starting Asteroids!")
@@ -20,10 +21,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (shots, updatable, drawable)
     
     AsteroidField()
     player = Player(
@@ -51,6 +54,11 @@ def main():
           log_event("player_hit")
           print("Game over!")
           sys.exit()
+        for s in shots:
+          if a.collides_with(s):
+            log_event("asteroid_shot")
+            a.split()
+            s.kill()
 
 if __name__ == "__main__":
     main()
